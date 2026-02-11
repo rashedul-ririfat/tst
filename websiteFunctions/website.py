@@ -81,7 +81,7 @@ class WebsiteManager:
         rnpss = randomPassword.generate_pass(10)
 
         Data = {'packageList': packagesName, "owernList": adminNames, 'phps': phps, 'Randam_String': rnpss.lower(),
-                'test_domain_data': test_domain_status}
+                'test_domain_data': test_domain_status, 'currentACL': currentACL}
         proc = httpProc(request, 'websiteFunctions/createWebsite.html',
                         Data, 'createWebsite')
         return proc.render()
@@ -2209,6 +2209,9 @@ Require valid-user
 
             loggedUser = Administrator.objects.get(pk=userID)
             newOwner = Administrator.objects.get(userName=websiteOwner)
+
+            if newOwner.package:
+                packageName = newOwner.package.packageName
 
             if ACLManager.currentContextPermission(currentACL, 'createWebsite') == 0:
                 return ACLManager.loadErrorJson('createWebSiteStatus', 0)

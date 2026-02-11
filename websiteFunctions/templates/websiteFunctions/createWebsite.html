@@ -366,6 +366,7 @@
             
             <form name="websiteCreationForm">
                 <div class="form-row">
+                    {% if currentACL.admin == 1 %}
                     <div class="form-group">
                         <label class="form-label">{% trans "Select Package" %}</label>
                         <select ng-model="packageForWebsite" class="form-control">
@@ -375,6 +376,7 @@
                             {% endfor %}
                         </select>
                     </div>
+                    {% endif %}
                     
                     <div class="form-group">
                         <label class="form-label">{% trans "Select Owner" %}</label>

@@ -1937,13 +1937,25 @@ class ApplicationInstaller(multi.Thread):
                 logging.writeToFile(f'Data passed to wordpressInstallNew is {str(DataToPass)}')
 
             try:
-                website = Websites.objects.get(domain=DataToPass['domainName'])
+                isChild = False
+                try:
+                    website = Websites.objects.get(domain=DataToPass['domainName'])
+                except:
+                    website = ChildDomains.objects.get(domain=DataToPass['domainName'])
+                    isChild = True
 
                 if website.phpSelection == 'PHP 7.3' or website.phpSelection == 'PHP 8.2':
                     website.phpSelection = 'PHP 8.3'
                     website.save()
 
                 admin = Administrator.objects.get(pk=self.extraArgs['adminID'])
+
+                if isChild:
+                    if ACLManager.currentContextPermission(self.extraArgs['currentACL'], 'addonDomain') == 0:
+                        statusFile = open(tempStatusPath, 'w')
+                        statusFile.writelines('You dont have addon domain permission.[404]')
+                        statusFile.close()
+                        return 0
 
                 if ACLManager.checkOwnership(website.domain, admin,
                                              self.extraArgs['currentACL']) == 0:

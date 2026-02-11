@@ -22,6 +22,7 @@ class ACL(models.Model):
     modifyWebsite = models.IntegerField(default=0)
     suspendWebsite = models.IntegerField(default=0)
     deleteWebsite = models.IntegerField(default=0)
+    addonDomain = models.IntegerField(default=0)
 
     ## Package Management
 
@@ -92,6 +93,7 @@ class Administrator(models.Model):
     twoFA = models.IntegerField(default=0)
     secretKey = models.CharField(max_length=50, default='None')
     config = models.TextField(default='{}')
+    package = models.ForeignKey('packages.Package', on_delete=models.SET_NULL, null=True, blank=True)
 
     ####
     defaultSite = models.IntegerField(default=0)
